@@ -16,4 +16,11 @@ for i1, start in enumerate(pattern):
 print(sum(distance[program[i:i+2]] for i in range(len(program) -1) ))
 
 # part 2
-# print()
+order = 'rvbgyo'
+
+pointer = 'r'
+total = 0
+for letter in sorted(data, key=lambda c: order.index(c)):
+  total += distance[pointer+letter]
+  pointer = letter
+print(total)
